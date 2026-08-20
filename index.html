@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Códigos Jowi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Códigos Jowi v4" />
+
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+  <style>
+    :root {
+      --bg: radial-gradient(circle at top, #4b1fa3 0%, #14071f 45%, #05030a 80%, #000000 100%);
+      --accent: #8f5bff;
+      --accent-soft: rgba(143, 91, 255, 0.16);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-main: #f9f6ff;
+      --text-soft: #a7a3c2;
+      --radius-xl: 18px;
+      --radius-xxl: 26px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.65);
+      --tabbar-height: 70px;
+      --transition-fast: 0.2s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #05030a;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Roboto", sans-serif;
+      background-image: var(--bg);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+      color: var(--text-main);
+      overscroll-behavior-y: contain;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      max-width: 600px;
+      margin: 0 auto;
+      background: transparent;
+    }
+
+    header.app-header {
+      padding: 10px 16px 6px;
+      padding-top: max(env(safe-area-inset-top), 10px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .header-right {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: none;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      background: rgba(9, 6, 18, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(10px);
+    }
+    .chip-active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(124, 58, 237, 0.22);
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 auto;
+      min-width: 220px;
+    }
+
+    .list-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-danger {
+      border-radius: 12px;
+      border: 1px solid rgba(255, 78, 120, 0.35);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: rgba(255, 220, 230, 0.95);
+      background: rgba(255, 78, 120, 0.12);
+      cursor: pointer;
+    }
+    .btn-danger:hover { filter: brightness(1.06); }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+      margin: 18px 0;
+    }
+
+
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .search-bar-wrapper {
+      padding: 0 14px 10px;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(6, 4, 15, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(14px);
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 14px;
+      background: transparent;
+      color: var(--text-main);
+    }
+
+    .search-bar input::placeholder {
+      color: rgba(167, 163, 194, 0.7);
+    }
+
+    .search-icon {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .pill-tabs-wrapper {
+      padding: 0 14px 12px;
+    }
+
+    .pill-tabs {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 4px;
+      background: rgba(8, 5, 18, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(14px);
+    }
+
+    .pill-tab {
+      position: relative;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      min-width: 76px;
+      justify-content: center;
+    }
+
+    .pill-tab-active {
+      color: var(--accent);
+      font-weight: 600;
+      background: rgba(143, 91, 255, 0.2);
+    }
+
+    .pill-tab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: transparent;
+    }
+
+    .pill-tab-active .pill-tab-dot {
+      background: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      padding-bottom: var(--tabbar-height);
+    }
+
+    .pages-viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .pages-strip {
+      display: flex;
+      width: 500%;
+      height: 100%;
+      touch-action: pan-y;
+      will-change: transform;
+      transition: transform var(--transition-fast);
+    }
+
+    .page {
+      width: 100%;
+      padding: 4px 12px 8px;
+      padding-bottom: calc(8px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .page-inner {
+      height: 100%;
+      border-radius: var(--radius-xxl);
+      background: radial-gradient(circle at top left, rgba(143, 91, 255, 0.18), rgba(9, 6, 20, 0.98));
+      box-shadow: var(--shadow-soft);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-caption {
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .badge-soft {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(143, 91, 255, 0.2);
+      color: #e1d7ff;
+      font-weight: 500;
+      border: 1px solid rgba(180, 140, 255, 0.6);
+    }
+
+    .card {
+      border-radius: var(--radius-xl);
+      background: rgba(7, 5, 18, 0.96);
+      padding: 10px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(16px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .card-subtitle {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .pill-tag {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(18, 13, 40, 0.9);
+      color: #d4cff9;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      gap: 6px;
+    }
+
+    .card-footer-left {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .card-footer-right {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(11, 7, 28, 0.9);
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .btn-small {
+      padding: 2px 8px;
+      font-size: 10px;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      border: none;
+      background: linear-gradient(135deg, #b388ff, #8f5bff);
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(143, 91, 255, 0.6);
+    }
+
+    .btn-icon {
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(11, 7, 28, 0.9);
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .btn-icon[data-active="true"] {
+      color: #ffd866;
+      border-color: rgba(255, 216, 102, 0.8);
+      background: rgba(255, 216, 102, 0.12);
+    }
+
+    .form-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      color: var(--text-soft);
+      margin-bottom: 2px;
+    }
+
+    .field input,
+    select,
+    textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 8px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      background: rgba(8, 6, 20, 0.95);
+      color: var(--text-main);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(167, 163, 194, 0.7);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    .helper-text {
+      font-size: 10px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .list {
+      margin-top: 4px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .empty-state {
+      font-size: 11px;
+      color: var(--text-soft);
+      padding: 10px 6px 4px;
+    }
+
+    .status-pill {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 214, 10, 0.7);
+      background: rgba(255, 214, 10, 0.12);
+      color: #ffd766;
+    }
+
+    .status-pill[data-status="resuelta"] {
+      background: rgba(52, 199, 89, 0.16);
+      color: #9dffb9;
+      border-color: rgba(52, 199, 89, 0.7);
+    }
+
+    .status-pill[data-status="abierta"] {
+      background: rgba(255, 69, 58, 0.16);
+      color: #ffb0a7;
+      border-color: rgba(255, 69, 58, 0.7);
+    }
+
+    .tabbar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 600px;
+      height: var(--tabbar-height);
+      padding-bottom: env(safe-area-inset-bottom);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .tabbar-inner {
+      pointer-events: auto;
+      margin: 0 auto 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(7, 4, 18, 0.96);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      display: flex;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tabbar-btn {
+      position: relative;
+      border-radius: 999px;
+      padding: 6px 10px;
+      min-width: 56px;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .tabbar-btn-icon {
+      font-size: 16px;
+    }
+
+    .tabbar-btn[data-active="true"] {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tabbar-btn[data-active="true"]::before {
+      content: "";
+      position: absolute;
+      inset: 3px 4px 3px 4px;
+      border-radius: 999px;
+      background: rgba(143, 91, 255, 0.18);
+      z-index: -1;
+    }
+
+    .pull-indicator {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(52, 199, 89, 0.16);
+      color: #a3ffd0;
+      border: 1px solid rgba(52, 199, 89, 0.7);
+    }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #34c759;
+      box-shadow: 0 0 0 4px rgba(52, 199, 89, 0.35);
+    }
+
+    .sync-badge[data-offline="true"] {
+      background: rgba(255, 149, 0, 0.16);
+      color: #ffd29b;
+      border-color: rgba(255, 149, 0, 0.7);
+    }
+
+    .sync-badge[data-offline="true"] .sync-dot {
+      background: #ff9f0a;
+      box-shadow: 0 0 0 4px rgba(255, 159, 10, 0.35);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--tabbar-height) + 10px);
+      transform: translateX(-50%);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(6, 3, 16, 0.96);
+      color: #fdfbff;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+      transform-origin: bottom center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .toast[data-visible="true"] {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+      pointer-events: auto;
+    }
+
+    .product-card {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .product-thumb-wrapper {
+      flex: 0 0 56px;
+      height: 56px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #3b216f, #120b26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .product-thumb-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(82, 45, 168, 0.32), rgba(0, 0, 0, 0.82));
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .overlay[data-open="true"] {
+      display: flex;
+    }
+
+    .overlay-card {
+      background: rgba(7, 4, 18, 0.98);
+      border-radius: 20px;
+      padding: 16px;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+    }
+
+    .overlay-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .overlay-subtitle {
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+
+    #barcodeSvg {
+      width: 100%;
+      height: 120px;
+    }
+
+    .overlay-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #barcodeCodeText {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    /* Catálogo overlay */
+    #catalogOverlay .overlay-card {
+      max-width: 480px;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #catalogViewerTitle {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    #catalogFrame {
+      flex: 1;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #000;
+      overflow: hidden;
+    }
+
+    #catalogFrame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Fuerza popup de código de barras a fondo blanco */
+    #barcodeOverlay .overlay-card {
+      background: #ffffff !important;
+      color: #000000 !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+
+    #barcodeOverlay .overlay-title,
+    #barcodeOverlay .overlay-subtitle,
+    #barcodeOverlay #barcodeCodeText {
+      color: #000000 !important;
+    }
+
+    #barcodeSvg {
+      background: #ffffff !important;
+    }
+
+    @media (min-width: 601px) {
+      .app-shell {
+        margin-top: 12px;
+        margin-bottom: 12px;
+        border-radius: 40px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      body {
+        background-image: radial-gradient(circle at top, #5b2ad1 0%, #1a0a2b 40%, #050109 100%);
+      }
+    }
+  
+    /* --- Cash issues list styling --- */
+    .list-item{
+      border:1px solid var(--border-subtle);
+      background: rgba(9, 6, 18, 0.55);
+      border-radius: 18px;
+      padding: 14px 14px;
+      display:flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .list-item.done{
+      opacity: 0.78;
+    }
+    .list-left{
+      min-width: 0;
+      flex: 1;
+    }
+    .cash-box-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(124, 58, 237, 0.16);
+      color: rgba(255,255,255,0.95);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 14px;
+      margin-bottom: 10px;
+      max-width: 100%;
+    }
+    .cash-tags-wrap{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    
+
+    /* Scoped styling: only for Fallos de caja tags */
+    .cash-tags-wrap .chip{
+      border: 1px solid rgba(124, 58, 237, 0.85);
+      color: rgba(255,255,255,0.92);
+      background: rgba(124, 58, 237, 0.10);
+    }
+    .cash-tags-wrap .chip:hover{
+      border: 1px solid rgba(124, 58, 237, 1.0);
+      background: rgba(124, 58, 237, 0.16);
+      color: rgba(255,255,255,0.98);
+    }
+    .cash-tags-wrap .chip.chip-active{
+      border: 1px solid rgba(124, 58, 237, 1.0);
+      background: rgba(124, 58, 237, 0.28);
+      color: rgba(255,255,255,1.0);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+    .cash-tags-wrap .chip.chip-static{
+      border: 1px solid rgba(124, 58, 237, 0.75);
+      background: rgba(124, 58, 237, 0.08);
+      color: rgba(255,255,255,0.90);
+    }
+.chip.chip-static{
+      cursor: default;
+      user-select:none;
+    }
+    .cash-obs{
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 1.35;
+      margin-top: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .list-right{
+      display:flex;
+      align-items:flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+
+    .form-grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 6px;
+      align-items: start;
+    }
+    @media (max-width: 600px){
+      .form-grid{ grid-template-columns: 1fr; }
+    }
+    
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <div class="header-title">Códigos Jowi</div>
+        <div class="header-subtitle">Hipercor · Herramienta interna v4</div>
+      </div>
+      <div class="header-right">
+        <div id="syncBadge" class="sync-badge" data-offline="false">
+          <span class="sync-dot"></span>
+          <span id="syncText">Sincronizado</span>
+        </div>
+        <div class="chip">
+          <span class="chip-dot"></span>
+          <span id="envLabel">Prod · Firebase</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="search-bar-wrapper">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input id="globalSearch" type="search" placeholder="Buscar en productos, departamentos, incidencias o catálogos..." />
+      </div>
+    </div>
+
+    <div class="pill-tabs-wrapper">
+      <div class="pill-tabs">
+        <button class="pill-tab pill-tab-active" data-page="0">
+          <span class="pill-tab-dot"></span>
+          Productos
+        </button>
+        <button class="pill-tab" data-page="1">
+          <span class="pill-tab-dot"></span>
+          Departamentos
+        </button>
+        <button class="pill-tab" data-page="2">
+          <span class="pill-tab-dot"></span>
+          Incidencias
+        </button>
+        <button class="pill-tab" data-page="3">
+          <span class="pill-tab-dot"></span>
+          Catálogo
+        </button>
+        <button class="pill-tab" data-page="4">
+          <span class="pill-tab-dot"></span>
+          Perfil
+        </button>
+      </div>
+    </div>
+
+    <main>
+      <div class="pages-viewport">
+        <div id="pagesStrip" class="pages-strip">
+          <!-- Productos -->
+          <section class="page" data-page="0">
+            <div class="page-inner">
+              <div class="section-title">
+                Productos
+                <span class="badge-soft">Escáner interno</span>
+              </div>
+              <div class="section-caption">
+                Crea y consulta tus productos con foto, código y código de barras listo para caja.
+              </div>
+
+              <div class="section-caption" style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px;">
+                <span class="helper-text">Formulario para crear / editar productos.</span>
+                <button id="toggleProductForm" type="button" class="btn-ghost btn-small">Ocultar formulario</button>
+              </div>
+
+              <form id="productForm" class="card" data-collapsed="false">
+                <div class="form-inline">
+                  <div class="field">
+                    <label for="productName">Nombre</label>
+                    <input id="productName" type="text" placeholder="Ej. Leche entera 1L" required />
+                  </div>
+                  <div class="field">
+                    <label for="productCode">Código / EAN</label>
+                    <input id="productCode" type="text" placeholder="Código de barras" required />
+                  </div>
+                </div>
+                <div class="form-inline">
+                  <div class="field">
+                    <label for="productDept">Departamento</label>
+                    <input id="productDept" type="text" placeholder="Ej. Alimentación" />
+                  </div>
+                  <div class="field">
+                    <label for="productNotes">Notas internas</label>
+                    <input id="productNotes" type="text" placeholder="Ubicación, promo, etc." />
+                  </div>
+                </div>
+                <div class="form-inline">
+                  <div class="field">
+                    <label for="productImage">Foto del producto (opcional)</label>
+                    <input id="productImage" type="file" accept="image/*" />
+                    <div class="helper-text">Se guarda como miniatura dentro del producto (base64).</div>
+                  </div>
+                </div>
+                <div class="form-inline">
+                  <span id="productFormMode" class="helper-text">Modo: crear producto nuevo.</span>
+                  <div style="display:flex; gap:6px; margin-left:auto;">
+                    <button id="cancelEditProduct" type="button" class="btn-ghost" style="display:none;">Cancelar edición</button>
+                    <button type="submit" class="btn-primary">Guardar producto</button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="productsList" class="list"></div>
+              <div id="productsEmpty" class="empty-state" style="display:none;">
+                Aún no hay productos. Crea el primero con el formulario de arriba.
+              </div>
+            </div>
+          </section>
+
+          <!-- Departamentos -->
+          <section class="page" data-page="1">
+            <div class="page-inner">
+              <div class="section-title">
+                Departamentos
+                <span class="badge-soft">Mapa interno</span>
+              </div>
+              <div class="section-caption">
+                Crea tus departamentos con códigos cortos para usarlos luego en productos e incidencias.
+              </div>
+
+              <form id="deptForm" class="card">
+                <div class="form-inline">
+                  <div class="field">
+                    <label for="deptName">Nombre</label>
+                    <input id="deptName" type="text" placeholder="Ej. Bazar" required />
+                  </div>
+                  <div class="field">
+                    <label for="deptCode">Código interno</label>
+                    <input id="deptCode" type="text" placeholder="Ej. BZR01" required />
+                  </div>
+                </div>
+                <div class="form-inline">
+                  <div class="field">
+                    <label for="deptNotes">Notas</label>
+                    <input id="deptNotes" type="text" placeholder="Zona, planta, etc." />
+                  </div>
+                  <button type="submit" class="btn-primary">Guardar departamento</button>
+                </div>
+              </form>
+
+              <div id="departmentsList" class="list"></div>
+              <div id="departmentsEmpty" class="empty-state" style="display:none;">
+                Aún no hay departamentos. Crea uno nuevo arriba.
+              </div>
+            </div>
+          </section>
+
+          <!-- Incidencias -->
+          <section class="page" data-page="2">
+            <div class="page-inner">
+              <div class="section-title">
+                Incidencias
+                <span class="badge-soft">Seguimiento</span>
+              </div>
+              <div class="section-caption">
+                Registra incidencias rápidas ligadas a un producto o departamento y márcalas como resueltas.
+              </div>
+
+              <form id="incidentForm" class="card">
+                <div class="form-inline">
+                  <div class="field">
+                    <label for="incidentTitle">Título</label>
+                    <input id="incidentTitle" type="text" placeholder="Ej. Falta stock" required />
+                  </div>
+                  <div class="field">
+                    <label for="incidentStatus">Estado</label>
+                    <select id="incidentStatus">
+                      <option value="pendiente">Pendiente</option>
+                      <option value="abierta">Abierta</option>
+                      <option value="resuelta">Resuelta</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-inline">
+                  <div class="field">
+                    <label for="incidentProductCode">Código producto (opcional)</label>
+                    <input id="incidentProductCode" type="text" placeholder="Código EAN o interno" />
+                  </div>
+                  <div class="field">
+                    <label for="incidentDept">Departamento (opcional)</label>
+                    <input id="incidentDept" type="text" placeholder="Ej. Bazar" />
+                  </div>
+                </div>
+                <div class="form-inline">
+                  <div class="field">
+                    <label for="incidentDesc">Descripción</label>
+                    <textarea id="incidentDesc" placeholder="Detalles de la incidencia"></textarea>
+                  </div>
+                </div>
+                <div class="form-inline">
+                  <span class="helper-text">Queda guardado en Firebase y disponible aunque rehagas la app.</span>
+                  <button type="submit" class="btn-primary">Guardar incidencia</button>
+                </div>
+              </form>
+
+              <div id="incidentsList" class="list"></div>
+              <div id="incidentsEmpty" class="empty-state" style="display:none;">
+                Aún no hay incidencias registradas.
+              <div class="divider"></div>
+
+              <div class="section-title" style="margin-top:18px;">
+                Fallos de caja
+                <span class="badge-soft">Tags</span>
+              </div>
+              <div class="section-caption">
+                Registra qué caja falla y marca el tipo de error con tags. Si es algo raro, usa observaciones.
+              </div>
+
+              <div class="card">
+                <form id="cashIssueForm" class="card">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="cashBoxInput">Caja</label>
+                      <input id="cashBoxInput" type="text" placeholder="Ej. Caja 12 / TPV 07" autocomplete="off" />
+                    </div>
+                    <div class="field">
+                      <label>Tags</label>
+                      <div class="tag-row">
+                        <div id="cashIssueTags" class="tag-wrap cash-tags-wrap"></div>
+                        <button id="editCashTagsBtn" class="btn-ghost" type="button">Editar tags</button>
+                      </div>
+                      <div class="helper-text">Click en un tag para activarlo/desactivarlo.</div>
+                    </div>
+                    <div class="field" style="grid-column: 1 / -1;">
+                      <label for="cashObsInput">Observaciones (opcional)</label>
+                      <textarea id="cashObsInput" rows="2" placeholder="Detalles raros, contexto, etc."></textarea>
+                    </div>
+                  </div>
+
+                  <div class="form-inline">
+                    <span class="helper-text">Queda guardado en Firebase.</span>
+                    <button id="saveCashIssueBtn" type="submit" class="btn-primary">Guardar fallo</button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="cashIssuesList" class="list"></div>
+              <div id="cashIssuesEmpty" class="empty-state" style="display:none;">
+                Aún no hay fallos de caja registrados.
+              </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- Catálogo -->
+          <section class="page" data-page="3">
+            <div class="page-inner">
+              <div class="section-title">
+                Catálogo
+                <span class="badge-soft">PDF interno</span>
+              </div>
+              <div class="section-caption">
+                Guarda aquí todos los catálogos en PDF (cada 15 días) y consúltalos sin tener que descargarlos como archivo.
+              </div>
+
+              <form id="catalogForm" class="card">
+                <div class="form-inline">
+                  <div class="field">
+                    <label for="catalogTitle">Nombre / periodo</label>
+                    <input id="catalogTitle" type="text" placeholder="Ej. Catálogo Navidad 2025" required />
+                  </div>
+                </div>
+                <div class="form-inline">
+                  <div class="field">
+                    <label for="catalogPeriod">Rango de fechas</label>
+                    <input id="catalogPeriod" type="text" placeholder="Ej. 01/12 - 15/12" />
+                  </div>
+                  <div class="field">
+                    <label for="catalogUrl">URL del PDF</label>
+                    <input id="catalogUrl" type="url" placeholder="https://tusitio.netlify.app/catalogos/navidad2025.pdf" required />
+                    <div class="helper-text">Sube el PDF a Netlify (o similar) y pega aquí la URL.</div>
+                  </div>
+                </div>
+                <div class="form-inline">
+                  <span class="helper-text">Se guarda en Firebase. Podrás ver siempre catálogos antiguos.</span>
+                  <button type="submit" class="btn-primary">Guardar catálogo</button>
+                </div>
+              </form>
+
+              <div id="catalogsList" class="list"></div>
+              <div id="catalogsEmpty" class="empty-state" style="display:none;">
+                Aún no hay catálogos guardados. Añade el primero con el formulario de arriba.
+              </div>
+            </div>
+          </section>
+
+          <!-- Perfil -->
+          <section class="page" data-page="4">
+            <div class="page-inner">
+              <div class="section-title">
+                Perfil & Entorno
+                <span class="badge-soft">Local · PWA</span>
+              </div>
+              <div class="section-caption">
+                Ajustes locales del dispositivo. No requiere login ni cuenta, todo se vincula a este móvil.
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Datos del dispositivo</div>
+                    <div class="card-subtitle" id="deviceInfo"></div>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <div class="card-footer-left">
+                    <span class="pill-tag" id="pwaStatusTag">PWA no instalada</span>
+                    <span class="pill-tag" id="connectionTag">Conexión: desconocida</span>
+                  </div>
+                  <div class="card-footer-right">
+                    <button id="btnInstallPwa" class="btn-ghost" style="display:none;">Instalar como app</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Sincronización y caché</div>
+                    <div class="card-subtitle">Control básico del modo offline.</div>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <button id="btnSyncNow" class="btn-ghost">Forzar sincronización</button>
+                  <button id="btnClearCache" class="btn-ghost">Borrar caché local</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Exportar datos (futuro)</div>
+                    <div class="card-subtitle">
+                      En futuras versiones se podrá exportar todo a CSV o similar.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="empty-state">
+                Esta app usa Firebase Firestore como base de datos en la nube, con caché local y modo offline.
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <nav class="tabbar">
+      <div class="pull-indicator"></div>
+      <div class="tabbar-inner">
+        <button class="tabbar-btn" data-page="0" data-active="true">
+          <div class="tabbar-btn-icon">🏷️</div>
+          <div>Productos</div>
+        </button>
+        <button class="tabbar-btn" data-page="1">
+          <div class="tabbar-btn-icon">📚</div>
+          <div>Deptos.</div>
+        </button>
+        <button class="tabbar-btn" data-page="2">
+          <div class="tabbar-btn-icon">🛠️</div>
+          <div>Incid.</div>
+        </button>
+        <button class="tabbar-btn" data-page="3">
+          <div class="tabbar-btn-icon">📖</div>
+          <div>Catálogo</div>
+        </button>
+        <button class="tabbar-btn" data-page="4">
+          <div class="tabbar-btn-icon">👤</div>
+          <div>Perfil</div>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="barcodeOverlay" class="overlay">
+    <div class="overlay-card" style="background:#ffffff; color:#000000;">
+      <div class="overlay-title">Código de barras</div>
+      <div class="overlay-subtitle">Acerca la pantalla al lector de caja.</div>
+      <svg id="barcodeSvg"></svg>
+      <div class="overlay-footer">
+        <span id="barcodeCodeText"></span>
+        <button id="closeBarcode" class="btn-ghost" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="catalogOverlay" class="overlay">
+    <div class="overlay-card">
+      <div class="overlay-title">Ver catálogo</div>
+      <div id="catalogViewerTitle"></div>
+      <div id="catalogFrame">
+        <iframe id="catalogIframe" src=""></iframe>
+      </div>
+      <div class="overlay-footer">
+        <button id="closeCatalog" class="btn-ghost" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBW6mJgERfJEyIaCPNS4BjumLcaBMCx_oo",
+      authDomain: "codigos-hipercor-jowi.firebaseapp.com",
+      projectId: "codigos-hipercor-jowi",
+      storageBucket: "codigos-hipercor-jowi.firebasestorage.app",
+      messagingSenderId: "386554936252",
+      appId: "1:386554936252:web:eb17c24226f30c86d949b9",
+      measurementId: "G-K76587FZH5"
+    };
+
+    let db = null;
+    let editingProductId = null;
+    let editingProductImageData = null;
+    let deferredPrompt = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.setAttribute("data-visible", "true");
+      setTimeout(() => {
+        toast.setAttribute("data-visible", "false");
+      }, 2200);
+    }
+
+    function updateConnectionStatus() {
+      const online = navigator.onLine;
+      const badge = document.getElementById("syncBadge");
+      const text = document.getElementById("syncText");
+      const connTag = document.getElementById("connectionTag");
+
+      if (online) {
+        badge.dataset.offline = "false";
+        text.textContent = "Sincronizado";
+        if (connTag) connTag.textContent = "Conexión: online";
+      } else {
+        badge.dataset.offline = "true";
+        text.textContent = "Modo offline";
+        if (connTag) connTag.textContent = "Conexión: offline";
+      }
+    }
+
+    window.addEventListener("online", updateConnectionStatus);
+    window.addEventListener("offline", updateConnectionStatus);
+
+    function initDeviceInfo() {
+      const el = document.getElementById("deviceInfo");
+      if (!el) return;
+      const ua = navigator.userAgent || "N/A";
+      el.textContent = ua.slice(0, 60) + (ua.length > 60 ? "..." : "");
+    }
+
+    function initSwipeNavigation() {
+      const pagesStrip = document.getElementById("pagesStrip");
+      const pages = Array.from(document.querySelectorAll(".page"));
+      let activeIndex = 0;
+      let startX = 0;
+      let currentX = 0;
+      let dragging = false;
+      let width = pagesStrip.getBoundingClientRect().width / pages.length;
+
+      function setActivePage(index, animate = true) {
+        activeIndex = Math.max(0, Math.min(pages.length - 1, index));
+        const offset = -activeIndex * 100;
+        if (animate) {
+          pagesStrip.style.transition = "transform 0.22s ease-out";
+        } else {
+          pagesStrip.style.transition = "none";
+        }
+        pagesStrip.style.transform = "translateX(" + offset + "vw)";
+        updateTabUI();
+      }
+
+      function updateTabUI() {
+        document.querySelectorAll(".pill-tab").forEach(tab => {
+          const page = Number(tab.dataset.page);
+          tab.classList.toggle("pill-tab-active", page === activeIndex);
+        });
+        document.querySelectorAll(".tabbar-btn").forEach(btn => {
+          const page = Number(btn.dataset.page);
+          btn.dataset.active = page === activeIndex ? "true" : "false";
+        });
+      }
+
+      setActivePage(0, false);
+
+      pagesStrip.addEventListener("touchstart", evt => {
+        if (evt.touches.length !== 1) return;
+        dragging = true;
+        startX = evt.touches[0].clientX;
+        currentX = startX;
+        width = window.innerWidth;
+        pagesStrip.style.transition = "none";
+      }, { passive: true });
+
+      pagesStrip.addEventListener("touchmove", evt => {
+        if (!dragging || evt.touches.length !== 1) return;
+        currentX = evt.touches[0].clientX;
+        const deltaX = currentX - startX;
+        const percent = (deltaX / width) * 100;
+        const base = -activeIndex * 100;
+        pagesStrip.style.transform = "translateX(" + (base + percent) + "vw)";
+      }, { passive: true });
+
+      pagesStrip.addEventListener("touchend", () => {
+        if (!dragging) return;
+        dragging = false;
+        const deltaX = currentX - startX;
+        const threshold = width * 0.2;
+        if (deltaX > threshold && activeIndex > 0) {
+          setActivePage(activeIndex - 1, true);
+        } else if (deltaX < -threshold && activeIndex < pages.length - 1) {
+          setActivePage(activeIndex + 1, true);
+        } else {
+          setActivePage(activeIndex, true);
+        }
+      });
+
+      document.querySelectorAll(".pill-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          const page = Number(tab.dataset.page);
+          setActivePage(page, true);
+        });
+      });
+
+      document.querySelectorAll(".tabbar-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const page = Number(btn.dataset.page);
+          setActivePage(page, true);
+        });
+      });
+    }
+
+    function initGlobalSearch() {
+      const input = document.getElementById("globalSearch");
+      input.addEventListener("input", () => {
+        const query = input.value.toLowerCase().trim();
+        filterLists(query);
+      });
+    }
+
+    function filterLists(query) {
+      const productCards = document.querySelectorAll("[data-type='product-card']");
+      const deptCards = document.querySelectorAll("[data-type='dept-card']");
+      const incidentCards = document.querySelectorAll("[data-type='incident-card']");
+      const catalogCards = document.querySelectorAll("[data-type='catalog-card']");
+
+      function matchesText(el) {
+        return el.textContent.toLowerCase().includes(query);
+      }
+
+      [productCards, deptCards, incidentCards, catalogCards].forEach(cards => {
+        cards.forEach(card => {
+          if (!query || matchesText(card)) {
+            card.style.display = "";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    }
+
+    function fileToThumbnailDataUrl(file) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const maxSize = 256;
+            let w = img.width;
+            let h = img.height;
+            if (w > h) {
+              if (w > maxSize) {
+                h = h * maxSize / w;
+                w = maxSize;
+              }
+            } else {
+              if (h > maxSize) {
+                w = w * maxSize / h;
+                h = maxSize;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+            resolve(dataUrl);
+          };
+          img.onerror = () => resolve(null);
+          img.src = e.target.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderProducts(snapshot) {
+      const list = document.getElementById("productsList");
+      const empty = document.getElementById("productsEmpty");
+      list.innerHTML = "";
+      if (snapshot.empty) {
+        empty.style.display = "";
+        return;
+      }
+      empty.style.display = "none";
+
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.type = "product-card";
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "product-card";
+
+        const thumbWrapper = document.createElement("div");
+        thumbWrapper.className = "product-thumb-wrapper";
+
+        if (data.imageData) {
+          const img = document.createElement("img");
+          img.src = data.imageData;
+          img.alt = data.name || "Producto";
+          thumbWrapper.appendChild(img);
+        } else {
+          const placeholder = document.createElement("span");
+          placeholder.className = "card-subtitle";
+          placeholder.textContent = "Sin foto";
+          thumbWrapper.appendChild(placeholder);
+        }
+
+        const body = document.createElement("div");
+        body.className = "product-card-body";
+
+        const header = document.createElement("div");
+        header.className = "card-header";
+
+        const left = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = data.name || "Sin nombre";
+        const subtitle = document.createElement("div");
+        subtitle.className = "card-subtitle";
+        subtitle.textContent = data.code || "";
+        left.appendChild(title);
+        left.appendChild(subtitle);
+
+        const right = document.createElement("div");
+
+        const barcodeBtn = document.createElement("button");
+        barcodeBtn.className = "btn-ghost";
+        barcodeBtn.textContent = "Código barras";
+        barcodeBtn.addEventListener("click", () => {
+          if (!data.code) {
+            showToast("Este producto no tiene código");
+            return;
+          }
+          openBarcodeOverlay(data.code, data.name);
+        });
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "btn-ghost";
+        editBtn.textContent = "Editar";
+        editBtn.addEventListener("click", () => {
+          startEditProduct(doc.id, data);
+        });
+
+        const favBtn = document.createElement("button");
+        favBtn.className = "btn-icon";
+        favBtn.dataset.active = data.favorite ? "true" : "false";
+        favBtn.textContent = "★";
+        favBtn.addEventListener("click", async () => {
+          try {
+            await db.collection("products").doc(doc.id).update({
+              favorite: !data.favorite
+            });
+          } catch (err) {
+            console.error(err);
+            showToast("Error al actualizar favorito");
+          }
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-icon";
+        delBtn.textContent = "🗑";
+        delBtn.addEventListener("click", async () => {
+          const ok = confirm("¿Eliminar este producto?");
+          if (!ok) return;
+          try {
+            await db.collection("products").doc(doc.id).delete();
+            showToast("Producto eliminado");
+          } catch (err) {
+            console.error(err);
+            showToast("Error al eliminar");
+          }
+        });
+
+        right.appendChild(barcodeBtn);
+        right.appendChild(editBtn);
+        right.appendChild(favBtn);
+        right.appendChild(delBtn);
+
+        header.appendChild(left);
+        header.appendChild(right);
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const footerLeft = document.createElement("div");
+        footerLeft.className = "card-footer-left";
+
+        if (data.department) {
+          const tagDept = document.createElement("span");
+          tagDept.className = "pill-tag";
+          tagDept.textContent = data.department;
+          footerLeft.appendChild(tagDept);
+        }
+
+        if (data.notes) {
+          const tagNotes = document.createElement("span");
+          tagNotes.className = "pill-tag";
+          tagNotes.textContent = data.notes;
+          footerLeft.appendChild(tagNotes);
+        }
+
+        const footerRight = document.createElement("div");
+        footerRight.className = "card-footer-right";
+
+        const codeTag = document.createElement("span");
+        codeTag.className = "pill-tag";
+        codeTag.textContent = data.code || "";
+        footerRight.appendChild(codeTag);
+
+        footer.appendChild(footerLeft);
+        footer.appendChild(footerRight);
+
+        body.appendChild(header);
+        body.appendChild(footer);
+
+        wrapper.appendChild(thumbWrapper);
+        wrapper.appendChild(body);
+        card.appendChild(wrapper);
+
+        list.appendChild(card);
+      });
+
+      const q = (document.getElementById("globalSearch") || {}).value || "";
+      filterLists(q.toLowerCase().trim());
+    }
+
+    function renderDepartments(snapshot) {
+      const list = document.getElementById("departmentsList");
+      const empty = document.getElementById("departmentsEmpty");
+      list.innerHTML = "";
+      if (snapshot.empty) {
+        empty.style.display = "";
+        return;
+      }
+      empty.style.display = "none";
+
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.type = "dept-card";
+
+        const header = document.createElement("div");
+        header.className = "card-header";
+
+        const left = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = data.name || "Sin nombre";
+        const subtitle = document.createElement("div");
+        subtitle.className = "card-subtitle";
+        subtitle.textContent = data.code || "";
+        left.appendChild(title);
+        left.appendChild(subtitle);
+
+        const right = document.createElement("div");
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-icon";
+        delBtn.textContent = "🗑";
+        delBtn.addEventListener("click", async () => {
+          const ok = confirm("¿Eliminar este departamento?");
+          if (!ok) return;
+          try {
+            await db.collection("departments").doc(doc.id).delete();
+            showToast("Departamento eliminado");
+          } catch (err) {
+            console.error(err);
+            showToast("Error al eliminar");
+          }
+        });
+        right.appendChild(delBtn);
+
+        header.appendChild(left);
+        header.appendChild(right);
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+        const tag = document.createElement("span");
+        tag.className = "pill-tag";
+        tag.textContent = data.notes || "Sin notas";
+        footer.appendChild(tag);
+
+        card.appendChild(header);
+        card.appendChild(footer);
+
+        list.appendChild(card);
+      });
+
+      const q = (document.getElementById("globalSearch") || {}).value || "";
+      filterLists(q.toLowerCase().trim());
+    }
+
+    function renderIncidents(snapshot) {
+      const list = document.getElementById("incidentsList");
+      const empty = document.getElementById("incidentsEmpty");
+      list.innerHTML = "";
+      if (snapshot.empty) {
+        empty.style.display = "";
+        return;
+      }
+      empty.style.display = "none";
+
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.type = "incident-card";
+
+        const header = document.createElement("div");
+        header.className = "card-header";
+
+        const left = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = data.title || "Sin título";
+        const subtitle = document.createElement("div");
+        subtitle.className = "card-subtitle";
+        subtitle.textContent = (data.productCode || "") + (data.department ? " · " + data.department : "");
+        left.appendChild(title);
+        left.appendChild(subtitle);
+
+        const right = document.createElement("div");
+        const status = document.createElement("span");
+        status.className = "status-pill";
+        status.dataset.status = data.status || "pendiente";
+        status.textContent = data.status || "pendiente";
+        right.appendChild(status);
+
+        header.appendChild(left);
+        header.appendChild(right);
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+        const desc = document.createElement("span");
+        desc.className = "card-subtitle";
+        desc.textContent = data.description || "Sin descripción";
+        footer.appendChild(desc);
+
+        card.appendChild(header);
+        card.appendChild(footer);
+
+        list.appendChild(card);
+      });
+
+      const q = (document.getElementById("globalSearch") || {}).value || "";
+      filterLists(q.toLowerCase().trim());
+    }
+
+    function renderCatalogs(snapshot) {
+      const list = document.getElementById("catalogsList");
+      const empty = document.getElementById("catalogsEmpty");
+      list.innerHTML = "";
+      if (snapshot.empty) {
+        empty.style.display = "";
+        return;
+      }
+      empty.style.display = "none";
+
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.type = "catalog-card";
+
+        const header = document.createElement("div");
+        header.className = "card-header";
+
+        const left = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = data.title || "Catálogo sin título";
+        const subtitle = document.createElement("div");
+        subtitle.className = "card-subtitle";
+        subtitle.textContent = data.period || "";
+        left.appendChild(title);
+        left.appendChild(subtitle);
+
+        const right = document.createElement("div");
+
+        const viewBtn = document.createElement("button");
+        viewBtn.className = "btn-ghost";
+        viewBtn.textContent = "Ver";
+        viewBtn.addEventListener("click", () => {
+          if (!data.pdfUrl) {
+            showToast("Este catálogo no tiene URL configurada");
+            return;
+          }
+          openCatalogOverlay(data.pdfUrl, data.title || "");
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-icon";
+        delBtn.textContent = "🗑";
+        delBtn.addEventListener("click", async () => {
+          const ok = confirm("¿Eliminar este catálogo?");
+          if (!ok) return;
+          try {
+            await db.collection("catalogs").doc(doc.id).delete();
+            showToast("Catálogo eliminado");
+          } catch (err) {
+            console.error(err);
+            showToast("Error al eliminar catálogo");
+          }
+        });
+
+        right.appendChild(viewBtn);
+        right.appendChild(delBtn);
+
+        header.appendChild(left);
+        header.appendChild(right);
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const footerLeft = document.createElement("div");
+        footerLeft.className = "card-footer-left";
+
+        const urlTag = document.createElement("span");
+        urlTag.className = "pill-tag";
+        urlTag.textContent = (data.pdfUrl || "").replace(/^https?:\/\//, "").slice(0, 40) + (data.pdfUrl && data.pdfUrl.length > 40 ? "..." : "");
+        footerLeft.appendChild(urlTag);
+
+        const footerRight = document.createElement("div");
+        footerRight.className = "card-footer-right";
+
+        footer.appendChild(footerLeft);
+        footer.appendChild(footerRight);
+
+        card.appendChild(header);
+        card.appendChild(footer);
+
+        list.appendChild(card);
+      });
+
+      const q = (document.getElementById("globalSearch") || {}).value || "";
+      filterLists(q.toLowerCase().trim());
+    }
+
+    function resetProductFormMode() {
+      editingProductId = null;
+      editingProductImageData = null;
+      const form = document.getElementById("productForm");
+      form.reset();
+      document.getElementById("productFormMode").textContent = "Modo: crear producto nuevo.";
+      document.getElementById("cancelEditProduct").style.display = "none";
+    }
+
+    function startEditProduct(id, data) {
+      editingProductId = id;
+      editingProductImageData = data.imageData || null;
+      document.getElementById("productName").value = data.name || "";
+      document.getElementById("productCode").value = data.code || "";
+      document.getElementById("productDept").value = data.department || "";
+      document.getElementById("productNotes").value = data.notes || "";
+      document.getElementById("productImage").value = "";
+      document.getElementById("productFormMode").textContent = "Modo: editando producto.";
+      document.getElementById("cancelEditProduct").style.display = "inline-flex";
+    }
+
+    function openBarcodeOverlay(code, name) {
+      const overlay = document.getElementById("barcodeOverlay");
+      const svg = document.getElementById("barcodeSvg");
+      const codeText = document.getElementById("barcodeCodeText");
+      svg.innerHTML = "";
+      const format = code.length === 13 ? "EAN13" : "CODE128";
+      try {
+        JsBarcode(svg, code, {
+          format,
+          displayValue: true,
+          fontSize: 22,
+          margin: 10,
+          lineColor: "#000000",
+          background: "#ffffff"
+        });
+        codeText.textContent = code + (name ? " · " + name : "");
+        overlay.dataset.open = "true";
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo generar el código de barras");
+      }
+    }
+
+    function initBarcodeOverlay() {
+      document.getElementById("closeBarcode").addEventListener("click", () => {
+        document.getElementById("barcodeOverlay").dataset.open = "false";
+      });
+      document.getElementById("barcodeOverlay").addEventListener("click", e => {
+        if (e.target.id === "barcodeOverlay") {
+          e.currentTarget.dataset.open = "false";
+        }
+      });
+    }
+
+    function openCatalogOverlay(url, title) {
+      const overlay = document.getElementById("catalogOverlay");
+      const iframe = document.getElementById("catalogIframe");
+      const titleEl = document.getElementById("catalogViewerTitle");
+
+      titleEl.textContent = title || "";
+      iframe.src = url;
+      overlay.dataset.open = "true";
+    }
+
+    function initCatalogOverlay() {
+      document.getElementById("closeCatalog").addEventListener("click", () => {
+        const overlay = document.getElementById("catalogOverlay");
+        const iframe = document.getElementById("catalogIframe");
+        overlay.dataset.open = "false";
+        iframe.src = "";
+      });
+
+      document.getElementById("catalogOverlay").addEventListener("click", e => {
+        if (e.target.id === "catalogOverlay") {
+          const iframe = document.getElementById("catalogIframe");
+          e.currentTarget.dataset.open = "false";
+          iframe.src = "";
+        }
+      });
+    }
+
+    
+    // ===== Fallos de caja (tags) =====
+    const DEFAULT_CASH_TAGS = [
+      "No enciende",
+      "Pantalla",
+      "Scanner",
+      "Impresora",
+      "Teclado",
+      "Cajón",
+      "Bloqueada",
+      "Error sistema",
+      "Sin red",
+      "Otro"
+    ];
+
+    let cashIssueTagList = [];
+    let cashIssueSelectedTags = new Set();
+
+    function loadCashTags() {
+      try {
+        const raw = localStorage.getItem("cashIssueTags");
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length) return parsed.map(s => String(s).trim()).filter(Boolean);
+      } catch (e) {}
+      return DEFAULT_CASH_TAGS.slice();
+    }
+
+    function saveCashTags(list) {
+      localStorage.setItem("cashIssueTags", JSON.stringify(list));
+    }
+
+    function renderCashTags() {
+      const wrap = document.getElementById("cashIssueTags");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+
+      cashIssueTagList.forEach(tag => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = tag;
+        if (cashIssueSelectedTags.has(tag)) btn.classList.add("chip-active");
+
+        btn.addEventListener("click", () => {
+          if (cashIssueSelectedTags.has(tag)) cashIssueSelectedTags.delete(tag);
+          else cashIssueSelectedTags.add(tag);
+          renderCashTags();
+        });
+
+        wrap.appendChild(btn);
+      });
+    }
+
+    function initCashIssuesUI() {
+      const form = document.getElementById("cashIssueForm");
+      const editBtn = document.getElementById("editCashTagsBtn");
+      if (!form || !editBtn) return;
+
+      cashIssueTagList = loadCashTags();
+      renderCashTags();
+
+      editBtn.addEventListener("click", () => {
+        const current = cashIssueTagList.join(", ");
+        const input = prompt("Edita los tags separados por comas:", current);
+        if (input === null) return;
+        const next = input.split(",").map(s => s.trim()).filter(Boolean);
+        if (!next.length) return showToast("Necesitas al menos 1 tag.");
+        cashIssueTagList = next;
+        cashIssueSelectedTags = new Set([...cashIssueSelectedTags].filter(t => cashIssueTagList.includes(t)));
+        saveCashTags(cashIssueTagList);
+        renderCashTags();
+        showToast("Tags actualizados");
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        if (!db) return showToast("Firebase no inicializado");
+        const box = (document.getElementById("cashBoxInput")?.value || "").trim();
+        const obs = (document.getElementById("cashObsInput")?.value || "").trim();
+        const tags = Array.from(cashIssueSelectedTags);
+
+        if (!box) return showToast("Pon el número/nombre de la caja.");
+        if (!tags.length && !obs) return showToast("Marca al menos 1 tag o escribe observaciones.");
+
+        try {
+          await db.collection("cash_issues").add({
+            box,
+            tags,
+            observations: obs,
+            status: "open",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+
+          document.getElementById("cashBoxInput").value = "";
+          document.getElementById("cashObsInput").value = "";
+          cashIssueSelectedTags.clear();
+          renderCashTags();
+          showToast("Fallo guardado");
+        } catch (err) {
+          console.error(err);
+          showToast("Error guardando fallo");
+        }
+      });
+    }
+
+    function renderCashIssues(snapshot) {
+      const list = document.getElementById("cashIssuesList");
+      const empty = document.getElementById("cashIssuesEmpty");
+      if (!list || !empty) return;
+
+      list.innerHTML = "";
+      if (!snapshot || snapshot.empty) {
+        empty.style.display = "block";
+        return;
+      }
+      empty.style.display = "none";
+
+      snapshot.forEach(doc => {
+        const data = doc.data() || {};
+        const box = (data.box || "").toString().trim();
+
+        const item = document.createElement("div");
+        item.className = "list-item" + (data.status === "done" ? " done" : "");
+
+        const left = document.createElement("div");
+        left.className = "list-left";
+
+        const badge = document.createElement("div");
+        badge.className = "cash-box-badge";
+        badge.textContent = box ? `Caja ${box}` : "Caja (sin número)";
+        left.appendChild(badge);
+
+        const tagsWrap = document.createElement("div");
+        tagsWrap.className = "cash-tags-wrap";
+
+        const tags = Array.isArray(data.tags) ? data.tags.filter(Boolean) : [];
+        if (tags.length) {
+          tags.forEach(t => {
+            const chip = document.createElement("span");
+            chip.className = "chip chip-static";
+            chip.textContent = t;
+            tagsWrap.appendChild(chip);
+          });
+        } else {
+          const chip = document.createElement("span");
+          chip.className = "chip chip-static";
+          chip.textContent = "Sin tags";
+          tagsWrap.appendChild(chip);
+        }
+        left.appendChild(tagsWrap);
+
+        if (data.observations) {
+          const obs = document.createElement("div");
+          obs.className = "cash-obs";
+          obs.textContent = data.observations;
+          left.appendChild(obs);
+        }
+
+        const right = document.createElement("div");
+        right.className = "list-right";
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "btn-ghost";
+        toggleBtn.textContent = data.status === "done" ? "Reabrir" : "Resolver";
+        toggleBtn.addEventListener("click", async () => {
+          if (!db) return showToast("Firebase no inicializado");
+          try {
+            await db.collection("cash_issues").doc(doc.id).update({
+              status: data.status === "done" ? "open" : "done",
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+          } catch (e) {
+            console.error(e);
+            showToast("No se pudo actualizar la incidencia.");
+          }
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger";
+        delBtn.textContent = "Borrar";
+        delBtn.addEventListener("click", async () => {
+          if (!db) return showToast("Firebase no inicializado");
+          const ok = confirm("¿Borrar esta incidencia? Esta acción no se puede deshacer.");
+          if (!ok) return;
+          try {
+            await db.collection("cash_issues").doc(doc.id).delete();
+          } catch (e) {
+            console.error(e);
+            showToast("No se pudo borrar la incidencia.");
+          }
+        });
+
+        right.appendChild(toggleBtn);
+        right.appendChild(delBtn);
+
+        item.appendChild(left);
+        item.appendChild(right);
+        list.appendChild(item);
+      });
+    }
+
+    function initFirestoreListeners() {
+      db.collection("products")
+        .orderBy("createdAt", "desc")
+        .onSnapshot(renderProducts, err => {
+          console.error(err);
+          showToast("Error al cargar productos");
+        });
+
+      db.collection("departments")
+        .orderBy("name")
+        .onSnapshot(renderDepartments, err => {
+          console.error(err);
+          showToast("Error al cargar departamentos");
+        });
+
+      db.collection("incidents")
+        .orderBy("createdAt", "desc")
+        .onSnapshot(renderIncidents, err => {
+          console.error(err);
+          showToast("Error al cargar incidencias");
+        });
+
+      
+      db.collection("cash_issues")
+        .orderBy("createdAt", "desc")
+        .onSnapshot(renderCashIssues, err => {
+          console.error(err);
+          showToast("Error al cargar fallos de caja");
+        });
+
+db.collection("catalogs")
+        .orderBy("createdAt", "desc")
+        .onSnapshot(renderCatalogs, err => {
+          console.error(err);
+          showToast("Error al cargar catálogos");
+        });
+    }
+
+    function initForms() {
+      const productForm = document.getElementById("productForm");
+      const cancelEditBtn = document.getElementById("cancelEditProduct");
+
+      cancelEditBtn.addEventListener("click", () => {
+        resetProductFormMode();
+      });
+
+      productForm.addEventListener("submit", async evt => {
+        evt.preventDefault();
+        if (!db) return;
+
+        const name = document.getElementById("productName").value.trim();
+        const code = document.getElementById("productCode").value.trim();
+        const department = document.getElementById("productDept").value.trim();
+        const notes = document.getElementById("productNotes").value.trim();
+        const imageInput = document.getElementById("productImage");
+        const imageFile = imageInput && imageInput.files && imageInput.files[0];
+
+        if (!name || !code) {
+          showToast("Nombre y código son obligatorios");
+          return;
+        }
+
+        let imageData = editingProductImageData || null;
+        if (imageFile) {
+          imageData = await fileToThumbnailDataUrl(imageFile);
+        }
+
+        try {
+          if (editingProductId) {
+            const updateData = {
+              name,
+              code,
+              department: department || null,
+              notes: notes || null,
+              imageData: imageData || null
+            };
+            await db.collection("products").doc(editingProductId).update(updateData);
+            showToast("Producto actualizado");
+          } else {
+            await db.collection("products").add({
+              name,
+              code,
+              department: department || null,
+              notes: notes || null,
+              favorite: false,
+              imageData: imageData || null,
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            showToast("Producto guardado");
+          }
+          resetProductFormMode();
+        } catch (err) {
+          console.error(err);
+          showToast("Error al guardar producto");
+        }
+      });
+
+      const deptForm = document.getElementById("deptForm");
+      deptForm.addEventListener("submit", async evt => {
+        evt.preventDefault();
+        if (!db) return;
+        const name = document.getElementById("deptName").value.trim();
+        const code = document.getElementById("deptCode").value.trim();
+        const notes = document.getElementById("deptNotes").value.trim();
+        if (!name || !code) {
+          showToast("Nombre y código son obligatorios");
+          return;
+        }
+        try {
+          await db.collection("departments").add({
+            name,
+            code,
+            notes: notes || null,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          deptForm.reset();
+          showToast("Departamento guardado");
+        } catch (err) {
+          console.error(err);
+          showToast("Error al guardar departamento");
+        }
+      });
+
+      const incidentForm = document.getElementById("incidentForm");
+      incidentForm.addEventListener("submit", async evt => {
+        evt.preventDefault();
+        if (!db) return;
+        const title = document.getElementById("incidentTitle").value.trim();
+        const status = document.getElementById("incidentStatus").value;
+        const productCode = document.getElementById("incidentProductCode").value.trim();
+        const dept = document.getElementById("incidentDept").value.trim();
+        const desc = document.getElementById("incidentDesc").value.trim();
+        if (!title) {
+          showToast("Título obligatorio");
+          return;
+        }
+        try {
+          await db.collection("incidents").add({
+            title,
+            status,
+            productCode: productCode || null,
+            department: dept || null,
+            description: desc || null,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          incidentForm.reset();
+          showToast("Incidencia guardada");
+        } catch (err) {
+          console.error(err);
+          showToast("Error al guardar incidencia");
+        }
+      });
+
+      const catalogForm = document.getElementById("catalogForm");
+      catalogForm.addEventListener("submit", async evt => {
+        evt.preventDefault();
+        if (!db) return;
+
+        const title = document.getElementById("catalogTitle").value.trim();
+        const period = document.getElementById("catalogPeriod").value.trim();
+        const url = document.getElementById("catalogUrl").value.trim();
+
+        if (!title || !url) {
+          showToast("Título y URL son obligatorios");
+          return;
+        }
+
+        try {
+          await db.collection("catalogs").add({
+            title,
+            period: period || null,
+            pdfUrl: url,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          catalogForm.reset();
+          showToast("Catálogo guardado");
+        } catch (err) {
+          console.error(err);
+          showToast("Error al guardar catálogo");
+        }
+      });
+    }
+
+    function initPwaStuff() {
+      const btnInstall = document.getElementById("btnInstallPwa");
+      const pwaStatusTag = document.getElementById("pwaStatusTag");
+
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (btnInstall) {
+          btnInstall.style.display = "inline-flex";
+        }
+        if (pwaStatusTag) {
+          pwaStatusTag.textContent = "Instalable como app";
+        }
+      });
+
+      if (btnInstall) {
+        btnInstall.addEventListener("click", async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          if (choice.outcome === "accepted" && pwaStatusTag) {
+            pwaStatusTag.textContent = "Instalada (o en proceso)";
+          }
+          deferredPrompt = null;
+          btnInstall.style.display = "none";
+        });
+      }
+    }
+
+    function initMiscButtons() {
+      const btnSyncNow = document.getElementById("btnSyncNow");
+      const btnClearCache = document.getElementById("btnClearCache");
+
+      if (btnSyncNow) {
+        btnSyncNow.addEventListener("click", () => {
+          if (!navigator.onLine) {
+            showToast("Estás offline, se sincronizará al volver la conexión");
+            return;
+          }
+          showToast("Sincronizando con Firebase...");
+          if (db) {
+            db.enableNetwork().then(() => {
+              setTimeout(() => {
+                db.disableNetwork().catch(() => {});
+              }, 1500);
+            }).catch(() => {});
+          }
+        });
+      }
+
+      if (btnClearCache) {
+        btnClearCache.addEventListener("click", () => {
+          const ok = confirm("Esto borra la caché local (no los datos en Firebase). ¿Continuar?");
+          if (!ok) return;
+          if (window.caches) {
+            caches.keys().then(keys => {
+              return Promise.all(keys.map(k => caches.delete(k)));
+            }).then(() => {
+              showToast("Caché local borrada");
+            }).catch(() => {
+              showToast("No se pudo borrar la caché");
+            });
+          } else {
+            showToast("El navegador no soporta caché");
+          }
+        });
+      }
+    }
+
+    // NUEVO: toggle mostrar/ocultar formulario de productos + persistencia en localStorage
+    function initProductFormToggle() {
+      const form = document.getElementById("productForm");
+      const toggleBtn = document.getElementById("toggleProductForm");
+      if (!form || !toggleBtn) return;
+
+      function applyState(collapsed) {
+        form.dataset.collapsed = collapsed ? "true" : "false";
+        form.style.display = collapsed ? "none" : "";
+        toggleBtn.textContent = collapsed ? "Mostrar formulario" : "Ocultar formulario";
+      }
+
+      // Cargar estado guardado
+      const saved = localStorage.getItem("productFormCollapsed");
+      const startCollapsed = saved === "true";
+      applyState(startCollapsed);
+
+      toggleBtn.addEventListener("click", () => {
+        const isCollapsed = form.dataset.collapsed === "true";
+        const newCollapsed = !isCollapsed;
+        applyState(newCollapsed);
+        localStorage.setItem("productFormCollapsed", newCollapsed ? "true" : "false");
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        try {
+          await db.enablePersistence();
+        } catch (err) {
+          console.warn("Persistencia no habilitada", err);
+        }
+      } catch (err) {
+        console.error("Error inicializando Firebase", err);
+        showToast("Error inicializando Firebase");
+        return;
+      }
+
+      updateConnectionStatus();
+      initDeviceInfo();
+      initSwipeNavigation();
+      initGlobalSearch();
+      initBarcodeOverlay();
+      initCatalogOverlay();
+      initForms();
+      initCashIssuesUI();
+      initPwaStuff();
+      initMiscButtons();
+      initProductFormToggle(); // <-- activamos el toggle del formulario
+      initFirestoreListeners();
+    });
+  </script>
+</body>
+</html>
